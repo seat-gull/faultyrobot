@@ -3,7 +3,7 @@ extends Node2D
 var rain_path=preload("res://scenes/rain.tscn")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	set_global_rotation(91)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

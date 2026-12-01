@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://btnaomnucrfi6"]
+
+[ext_resource type="Script" uid="uid://demo8lpo8g5eq" path="res://scripts/raindrop.gd" id="1_elo30"]
+[ext_resource type="Texture2D" uid="uid://c7ihdaiut7xej" path="res://assets/rain.png" id="2_yjn3f"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_24aq1"]
+size = Vector2(5.040489, 2.229959)
+
+[node name="raindrop" type="Area2D" unique_id=1471815816]
+scale = Vector2(0.37399858, 0.35999948)
+collision_layer = 2
+script = ExtResource("1_elo30")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=624885909]
+texture = ExtResource("2_yjn3f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2103448842]
+position = Vector2(-0.017078035, -0.013946339)
+rotation = 1.5771267
+scale = Vector2(1.0000004, 1.0000005)
+shape = SubResource("RectangleShape2D_24aq1")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="ready" from="." to="." method="_on_ready"]

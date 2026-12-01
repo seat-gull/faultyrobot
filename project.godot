@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="faultyrobot"
-run/main_scene="uid://dyiaelksl72id"
+run/main_scene="uid://dhsjcfthfbub8"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [display]
@@ -27,7 +27,6 @@ enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 [global_group]
 
 Player=""
-Cloud=""
 
 [input]
 

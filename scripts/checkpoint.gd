@@ -1,7 +1,6 @@
 extends Area2D
 
 var checkpoint_manager
-
 func _ready() -> void:
 	checkpoint_manager= get_parent().get_parent().get_node("CheckpointManager")
 

@@ -2,7 +2,6 @@ extends Control
 
 @onready var startSelector = $Camera2D/HBoxContainer/Selector
 @onready var exitSelector = $Camera2D/HBoxContainer2/Selector
-
 var current_selection = 0
 
 func set_current_selection(_current_selection):

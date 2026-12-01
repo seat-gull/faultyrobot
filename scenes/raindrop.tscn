@@ -7,7 +7,7 @@
 size = Vector2(5.040489, 2.229959)
 
 [node name="raindrop" type="Area2D" unique_id=1471815816]
-scale = Vector2(0.37399858, 0.35999948)
+scale = Vector2(0.7340014, 0.6800001)
 collision_layer = 2
 script = ExtResource("1_elo30")
 

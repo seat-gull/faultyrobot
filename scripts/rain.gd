@@ -1,7 +1,7 @@
 extends Node2D
 
 @export var raindrop: PackedScene
-var spawn_interval = 0.5
+var spawn_interval = 0.1
 
 func _ready() -> void:
 	var timer = Timer.new()

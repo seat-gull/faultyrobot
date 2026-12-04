@@ -1,6 +1,6 @@
 extends Node2D
-
 @export var raindrop: PackedScene
+
 var spawn_interval = 0.1
 
 func _ready() -> void:

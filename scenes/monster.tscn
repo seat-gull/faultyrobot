@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://86jgons75bir"]
+
+[ext_resource type="Script" uid="uid://c40f0kj04xddq" path="res://scripts/monster.gd" id="1_uwnm8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8vrlf"]
+size = Vector2(58, 20)
+
+[node name="monster" type="StaticBody2D" unique_id=43375486]
+script = ExtResource("1_uwnm8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1667723993]
+shape = SubResource("RectangleShape2D_8vrlf")
+
+[node name="Raycast" type="Node2D" parent="." unique_id=411766578]
+
+[node name="Ray" type="RayCast2D" parent="Raycast" unique_id=184723994]
+target_position = Vector2(0, 500)
+
+[connection signal="ready" from="." to="." method="_on_ready"]

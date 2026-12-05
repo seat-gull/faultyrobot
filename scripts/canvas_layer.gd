@@ -1,0 +1,18 @@
+extends CanvasLayer
+@onready var hearts = [$"HBoxContainer/Heart1",$"HBoxContainer/Heart2",$"HBoxContainer/Heart3"]
+@onready var killzone= get_parent().get_node("Killzone")
+
+var health = 3
+func updateHealth():
+	if health > 0:
+		var atlas = AtlasTexture.new()
+		atlas.atlas = preload("res://assets/health.png")
+		atlas.region = Rect2(16,0,16,16)
+		hearts[health-1].texture = atlas
+		await get_tree().create_timer(0.2).timeout
+		atlas.region = Rect2(32,0,16,16)
+		hearts[health-1] = atlas
+		health -= 1
+	else:
+		print("die")
+		killzone.killPlayer()

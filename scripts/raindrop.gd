@@ -1,7 +1,7 @@
 extends Area2D
 
 var speed = 100
-@onready var health = get_parent().get_parent().get_node("health")
+@onready var health = $"../../CanvasLayer/"
 
 
 func _process(delta: float) -> void:
@@ -11,9 +11,5 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body) -> void:
 	if body.is_in_group("Player"):
-		print("hit")
-		health.play("hit")
-		await get_tree().create_timer(0.5).timeout
-		health.play("gone")
-		
+		health.updateHealth()
 		queue_free()

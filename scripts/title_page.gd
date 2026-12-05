@@ -27,6 +27,6 @@ func _process(delta: float) -> void:
 
 func handle_selection(_current_selection):
 	if _current_selection == 0:
-		get_tree().change_scene_to_file("res://scenes/day.tscn")
+		get_tree().change_scene_to_file("res://scenes/game.tscn")
 	elif _current_selection == 1:
 		get_tree().quit()

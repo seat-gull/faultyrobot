@@ -1,10 +1,10 @@
 extends CanvasLayer
 @onready var hearts = [$"HBoxContainer/Heart1",$"HBoxContainer/Heart2",$"HBoxContainer/Heart3"]
-@onready var killzone= get_parent().get_node("Killzone")
+@onready var player: CharacterBody2D = $Player
 
 var health = 3
 func updateHealth():
-	if health > 0:
+	if health >= 1:
 		var atlas = AtlasTexture.new()
 		atlas.atlas = preload("res://assets/health.png")
 		atlas.region = Rect2(16,0,16,16)
@@ -15,4 +15,4 @@ func updateHealth():
 		health -= 1
 	else:
 		print("die")
-		killzone.killPlayer()
+		get_tree().change_scene_to_file("res://scenes/title page.tscn")

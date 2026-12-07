@@ -2,7 +2,7 @@ extends Area2D
 
 var checkpoint_manager
 var player
-
+@onready var Health = $"../CanvasLayer"
 func _ready() -> void:
 	checkpoint_manager= get_parent().get_node("CheckpointManager")
 	player= get_parent().get_node("Player")

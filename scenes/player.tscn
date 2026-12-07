@@ -4,14 +4,20 @@
 [ext_resource type="Texture2D" uid="uid://2kiaxks8dmfx" path="res://assets/robot2.png" id="2_hqtel"]
 [ext_resource type="Texture2D" uid="uid://ds4dyml1io754" path="res://assets/pixilart-sprite (3).png" id="3_sweqy"]
 [ext_resource type="AudioStream" uid="uid://24g603ckyov" path="res://audio/2020-03-22_-_A_Bit_Of_Hope_-_David_Fesliyan.mp3" id="4_dqkch"]
+[ext_resource type="Texture2D" uid="uid://dyxaycxqayr62" path="res://assets/died text.png" id="5_qlg0r"]
 
 [sub_resource type="GDScript" id="GDScript_b26j0"]
 script/source = "extends CharacterBody2D
 
 const SPEED = 100.0
-const JUMP_VELOCITY = -250.0
+const JUMP_VELOCITY = -200.0
 @onready var game_music= $\"game music\"
 @onready var player_animation=$AnimatedSprite2D
+@onready var monster: CharacterBody2D = $\"../monster\"
+@onready var died_text = $DiedText
+@onready var Raycast = $Raycast
+
+
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -25,21 +31,74 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 
 	var direction := Input.get_axis(\"ui_left\", \"ui_right\")
-	if direction > 0:
-		player_animation.flip_h=false
-	elif direction < 0:
-		player_animation.flip_h=true
 	if direction:
-		velocity.x = direction * SPEED
+			velocity.x = direction * SPEED
+			if direction > 0:
+				player_animation.flip_h=false
+			elif direction < 0:
+				player_animation.flip_h=true
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
+	
+
 	move_and_slide()
 	
+	hook()
+	queue_redraw()
+	if hooked:
+		swing(delta)
+		motion *= 0.9 #speed
+	move_and_slide()
+func _draw():
+	var pos= global_position
+	if hooked:
+		draw_line(Vector2(0,0),to_local(hook_pos),Color(),3,true)
+	else:
+		return
+		
+		var colliding= $Raycast.is_colliding()
+		var collide_point= $Raycast.get_collision_point()
+		if colliding and pos.distance_to(collide_point)<arm_length:
+			draw_line(Vector2(0,0),to_local(collide_point),Color(1,1,1,0.25),0.5, true)
 
 
 func _on_ready() -> void:
+	$DiedText.visible = false
 	game_music.play()
+	arm_length=current_arm_length
+	
+var hook_pos = Vector2()
+var hooked = false
+var arm_length = 500
+var current_arm_length
+var motion = Vector2()
+	
+
+			
+func hook():
+	$Raycast.look_at(get_local_mouse_position())
+	if Input.is_action_just_pressed(\"interact\"):
+		hook_pos= get_hook_pos()
+		if hook_pos:
+			hooked = true
+			current_arm_length=global_position.distance_to(hook_pos)
+
+func get_hook_pos():
+	for Ray in $Raycast.get_children():
+		if Ray.is_colliding():
+			return Ray.get_collision_point()
+
+func swing(delta):
+	var radius = global_position-hook_pos
+	if motion.length() < 0.01 or radius.length()< 10:return
+	var angle = acos(radius.dot(motion)/(radius.length()*motion.length()))
+	var radius_vel = cos(angle) * motion.length()
+	motion += radius.normalized() - radius_vel
+	
+	if global_position.distance_to(hook_pos) > current_arm_length:
+		global_position = hook_pos + radius.normalized() * current_arm_length
+	motion += (hook_pos-global_position).normalized() * 3000 * delta
 "
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2hs0m"]
@@ -107,5 +166,15 @@ position_smoothing_enabled = true
 [node name="game music" type="AudioStreamPlayer2D" parent="." unique_id=293124059]
 stream = ExtResource("4_dqkch")
 volume_db = -29.751
+
+[node name="DiedText" type="Sprite2D" parent="." unique_id=1666587499]
+position = Vector2(38.499996, -9.500004)
+scale = Vector2(0.67, 1.4714286)
+texture = ExtResource("5_qlg0r")
+
+[node name="Raycast" type="Node2D" parent="." unique_id=1647066896]
+
+[node name="Ray" type="RayCast2D" parent="Raycast" unique_id=990553851]
+target_position = Vector2(0, 500)
 
 [connection signal="ready" from="." to="." method="_on_ready"]

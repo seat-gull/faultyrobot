@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://btnaomnucrfi6" path="res://scenes/raindrop.tscn" id="10_5newe"]
 [ext_resource type="Script" uid="uid://sf1d6ypqj05x" path="res://scripts/canvas_layer.gd" id="11_37s47"]
 [ext_resource type="Texture2D" uid="uid://c4mmi3pc6ocqh" path="res://assets/health.png" id="12_bt5mj"]
+[ext_resource type="PackedScene" uid="uid://86jgons75bir" path="res://scenes/monster.tscn" id="13_kvuet"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kvpfn"]
 texture = ExtResource("1_dinhu")
@@ -292,3 +293,6 @@ stretch_mode = 4
 layout_mode = 2
 texture = SubResource("AtlasTexture_1vivr")
 stretch_mode = 4
+
+[node name="monster" parent="." unique_id=43375486 instance=ExtResource("13_kvuet")]
+position = Vector2(74, -41)

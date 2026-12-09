@@ -18,8 +18,9 @@ const JUMP_VELOCITY = -200.0
 @onready var hook_pos = Vector2()
 @onready var hooked = false
 @onready var arm_length = 500
-@onready var current_arm_length
-@onready var Line:Line2D
+var current_arm_length: float = 500.0
+@onready var Line = monster.get_node(\"Line\") as Line2D
+
 
 
 
@@ -45,33 +46,31 @@ func _physics_process(delta: float) -> void:
 
 	
 	if hooked:
+		velocity.y = JUMP_VELOCITY
 		get_gravity()
 		swing(delta)
 		velocity.x=direction*SPEED
 	move_and_slide()
 	
-func _update_arm():
 	var pos= global_position
 	if hooked:
-		Line = monster.get_node(\"Line\") as Line2D
 		Line.clear_points()
-		Line.add_point(Vector2(0, 0))
-		Line.add_point(Vector2(100, 100))
-		Line.width = 10
+		Line.add_point(Line.to_local(global_position))
+		Line.add_point(Line.to_local(hook_pos))
 		Line.show()
-		draw_line(Vector2(0,0),to_local(hook_pos),Color(0,0,0),3,true)
 	else:
 		Line.hide()
 		
-		var colliding= $Raycast.is_colliding()
-		var collide_point= $Raycast.get_collision_point()
-		if colliding and pos.distance_to(collide_point)<arm_length:
-			draw_line(Vector2(0,0),to_local(collide_point),Color(1,1,1),0.5,true)
+		for Ray in $Raycast.get_children():
+			var colliding= Ray.is_colliding()
+			var collide_point= Ray.get_collision_point()
+			if colliding and pos.distance_to(collide_point) < arm_length:
+				draw_line(Vector2(0,0),to_local(collide_point),Color(1,1,1),0.5,true)
 
 
-func _on_ready() -> void:
+func _ready() -> void:
+
 	game_music.play()
-	arm_length=current_arm_length
 
 	
 

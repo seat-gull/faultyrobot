@@ -1,26 +1,22 @@
 [gd_scene format=3 uid="uid://86jgons75bir"]
 
-[ext_resource type="Texture2D" path="res://assets/tip.png" id="1_1cbnp"]
 [ext_resource type="Texture2D" path="res://assets/arm.png" id="1_uwnm8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
+size = Vector2(20, 8)
 
 [node name="monster" type="Node2D" unique_id=1596812014]
 
-[node name="tip" type="CharacterBody2D" parent="." unique_id=1011618341]
-visible = false
-
-[node name="Sprite2D" type="Sprite2D" parent="tip" unique_id=102502624]
-position = Vector2(-96, -152)
-rotation = -2.023658
-scale = Vector2(0.55993253, 0.5974921)
-texture = ExtResource("1_1cbnp")
-flip_v = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="tip" unique_id=1368144548]
-
 [node name="Line" type="Line2D" parent="." unique_id=1352198672]
+visible = false
 texture_repeat = 3
 rotation = -0.704434
 points = PackedVector2Array(-64, -120, -36.25769, -67.98318, 0, 0)
 width = 5.0
 texture = ExtResource("1_uwnm8")
 texture_mode = 1
+
+[node name="Area2D" type="Area2D" parent="." unique_id=941661681]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=223440933]
+shape = SubResource("RectangleShape2D_1vivr")

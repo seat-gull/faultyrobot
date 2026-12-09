@@ -301,7 +301,11 @@ position = Vector2(39, -30)
 position = Vector2(128, -29)
 
 [node name="monster" parent="." unique_id=1596812014 instance=ExtResource("13_kvuet")]
-position = Vector2(178, 22)
+position = Vector2(66, -154)
+rotation = -0.028492808
+
+[node name="monster2" parent="." unique_id=1890725803 instance=ExtResource("13_kvuet")]
+position = Vector2(137, -154)
 rotation = -0.028492808
 
 [connection signal="ready" from="CheckpointManager" to="Player" method="_on_checkpoint_manager_ready"]

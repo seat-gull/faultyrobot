@@ -1,7 +1,8 @@
 extends CanvasLayer
 @onready var hearts = [$"HBoxContainer/Heart1",$"HBoxContainer/Heart2",$"HBoxContainer/Heart3"]
-@onready var player: CharacterBody2D = $Player
-
+var player
+func _on_ready():
+	player= get_parent().get_node("Player")
 var health = 3
 func updateHealth():
 	if health >= 1:

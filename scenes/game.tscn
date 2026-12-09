@@ -294,5 +294,13 @@ layout_mode = 2
 texture = SubResource("AtlasTexture_1vivr")
 stretch_mode = 4
 
-[node name="monster" parent="." unique_id=43375486 instance=ExtResource("13_kvuet")]
-position = Vector2(74, -41)
+[node name="platform" parent="." unique_id=831625824 instance=ExtResource("8_264po")]
+position = Vector2(39, -30)
+
+[node name="platform2" parent="." unique_id=1811661075 instance=ExtResource("8_264po")]
+position = Vector2(128, -29)
+
+[node name="monster" parent="." unique_id=1596812014 instance=ExtResource("13_kvuet")]
+position = Vector2(178, 22)
+
+[connection signal="ready" from="CheckpointManager" to="Player" method="_on_checkpoint_manager_ready"]

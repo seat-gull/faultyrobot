@@ -46,10 +46,9 @@ func _physics_process(delta: float) -> void:
 
 	
 	if hooked:
-		velocity.y = JUMP_VELOCITY
+		velocity.y = JUMP_VELOCITY/2
 		get_gravity()
 		swing(delta)
-		velocity.x=direction*SPEED
 	move_and_slide()
 	
 	var pos= global_position
@@ -57,6 +56,7 @@ func _physics_process(delta: float) -> void:
 		Line.clear_points()
 		Line.add_point(Line.to_local(global_position))
 		Line.add_point(Line.to_local(hook_pos))
+		Line.width=10
 		Line.show()
 	else:
 		Line.hide()
@@ -65,7 +65,8 @@ func _physics_process(delta: float) -> void:
 			var colliding= Ray.is_colliding()
 			var collide_point= Ray.get_collision_point()
 			if colliding and pos.distance_to(collide_point) < arm_length:
-				draw_line(Vector2(0,0),to_local(collide_point),Color(1,1,1),0.5,true)
+				Line.add_point(Vector2(0,0))
+				Line.add_point(to_local(collide_point))
 
 
 func _ready() -> void:

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://86jgons75bir"]
 
-[ext_resource type="Texture2D" path="res://assets/arm.png" id="1_uwnm8"]
+[ext_resource type="Texture2D" uid="uid://c7ulkyk8cdq7g" path="res://assets/arm.png" id="1_uwnm8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
 size = Vector2(20, 8)
@@ -8,7 +8,6 @@ size = Vector2(20, 8)
 [node name="monster" type="Node2D" unique_id=1596812014]
 
 [node name="Line" type="Line2D" parent="." unique_id=1352198672]
-visible = false
 texture_repeat = 3
 rotation = -0.704434
 points = PackedVector2Array(-64, -120, -36.25769, -67.98318, 0, 0)

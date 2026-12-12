@@ -13,3 +13,5 @@ func _on_body_entered(body) -> void:
 	if body.is_in_group("Player"):
 		health.updateHealth()
 		queue_free()
+	else:
+		queue_free()

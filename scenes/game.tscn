@@ -1,9 +1,6 @@
 [gd_scene format=4 uid="uid://44vlmsxyhiuj"]
 
-[ext_resource type="Texture2D" uid="uid://c8a2mmsi7w81v" path="res://assets/bg1.png" id="1_dinhu"]
-[ext_resource type="Texture2D" uid="uid://dite33ywmffao" path="res://assets/gear.png" id="2_ca42v"]
-[ext_resource type="Texture2D" uid="uid://dqshma4mvbad7" path="res://assets/day back.png" id="2_kvuet"]
-[ext_resource type="Texture2D" uid="uid://1arfy5xk70yt" path="res://assets/machiny (2).png" id="3_ir15t"]
+[ext_resource type="Texture2D" uid="uid://ci30mnbtdvhv" path="res://assets/gears.png" id="2_ir15t"]
 [ext_resource type="Texture2D" uid="uid://bd0ue2kp86p76" path="res://assets/blocks tile map.png" id="3_trtic"]
 [ext_resource type="PackedScene" uid="uid://bvbtwj50kbe06" path="res://scenes/player.tscn" id="4_ir15t"]
 [ext_resource type="PackedScene" uid="uid://grox1kde8fp" path="res://scenes/killzone.tscn" id="5_ca42v"]
@@ -15,18 +12,25 @@
 [ext_resource type="Script" uid="uid://sf1d6ypqj05x" path="res://scripts/canvas_layer.gd" id="11_37s47"]
 [ext_resource type="Texture2D" uid="uid://c4mmi3pc6ocqh" path="res://assets/health.png" id="12_bt5mj"]
 [ext_resource type="PackedScene" uid="uid://86jgons75bir" path="res://scenes/monster.tscn" id="13_kvuet"]
+[ext_resource type="Texture2D" uid="uid://dyxaycxqayr62" path="res://assets/died text.png" id="14_trtic"]
 [ext_resource type="Texture2D" uid="uid://d4juxbr1pqqvr" path="res://assets/background (2).png" id="15_ir15t"]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kvuet"]
+load_path = "res://.godot/imported/bg1.png-bea6453419024c7f77fe7ad1987516fc.ctex"
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kvpfn"]
-texture = ExtResource("1_dinhu")
+texture = SubResource("CompressedTexture2D_kvuet")
 texture_region_size = Vector2i(12, 12)
 0:0/0 = 0
 0:1/0 = 0
 1:1/0 = 0
 2:1/0 = 0
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_trtic"]
+load_path = "res://.godot/imported/day back.png-5363dde30fac0f01ff992eb02070e745.ctex"
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ef4jv"]
-texture = ExtResource("2_kvuet")
+texture = SubResource("CompressedTexture2D_trtic")
 texture_region_size = Vector2i(12, 12)
 0:0/0 = 0
 1:0/0 = 0
@@ -225,34 +229,15 @@ region_rect = Rect2(0, 0, 648, 648)
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1988853229]
 scroll_scale = Vector2(0.3, 0.3)
 scroll_offset = Vector2(-634, -122)
-repeat_size = Vector2(680, 640)
-repeat_times = 3
+repeat_size = Vector2(800, 0)
+repeat_times = 2
 
-[node name="Gear1" type="Sprite2D" parent="Parallax2D" unique_id=2011137309]
-texture_repeat = 2
-position = Vector2(281.00003, 375.00003)
-scale = Vector2(2.1250002, 1.9999999)
-texture = ExtResource("2_ca42v")
-region_enabled = true
-region_rect = Rect2(0, 0, 648, 648)
-
-[node name="Gear2" type="Sprite2D" parent="Parallax2D" unique_id=1172196537]
-position = Vector2(-144, -164)
-texture = ExtResource("3_ir15t")
-
-[node name="Gear3" type="Sprite2D" parent="Parallax2D" unique_id=987066743]
-texture_repeat = 2
-position = Vector2(137, -143)
-rotation = -0.47455528
-scale = Vector2(1.832, 1.75)
-texture = ExtResource("3_ir15t")
-region_enabled = true
-region_rect = Rect2(0, 0, 128, 128)
-
-[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=1056593462]
-scroll_scale = Vector2(0.5, 0.5)
-scroll_offset = Vector2(-634, -122)
-repeat_size = Vector2(1, 1)
+[node name="Gears" type="Sprite2D" parent="Parallax2D" unique_id=999158709]
+texture_repeat = 3
+position = Vector2(358.25, 475)
+scale = Vector2(0.65177864, 0.6493151)
+texture = ExtResource("2_ir15t")
+region_rect = Rect2(3000, 3000, 0, 0)
 
 [node name="background" type="TileMapLayer" parent="." unique_id=151251821]
 visible = false
@@ -355,5 +340,13 @@ rotation = -0.028492808
 [node name="monster2" parent="." unique_id=1890725803 instance=ExtResource("13_kvuet")]
 position = Vector2(137, -154)
 rotation = -0.028492808
+
+[node name="died" type="CanvasLayer" parent="." unique_id=970793552]
+visible = false
+
+[node name="DiedText" type="Sprite2D" parent="died" unique_id=1251602460]
+position = Vector2(72.5, 59.5)
+scale = Vector2(2.31, 2.3285713)
+texture = ExtResource("14_trtic")
 
 [connection signal="ready" from="CheckpointManager" to="Player" method="_on_checkpoint_manager_ready"]

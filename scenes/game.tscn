@@ -12,7 +12,7 @@
 [ext_resource type="Script" uid="uid://sf1d6ypqj05x" path="res://scripts/canvas_layer.gd" id="11_37s47"]
 [ext_resource type="Texture2D" uid="uid://c4mmi3pc6ocqh" path="res://assets/health.png" id="12_bt5mj"]
 [ext_resource type="PackedScene" uid="uid://86jgons75bir" path="res://scenes/monster.tscn" id="13_kvuet"]
-[ext_resource type="Texture2D" uid="uid://dyxaycxqayr62" path="res://assets/died text.png" id="14_trtic"]
+[ext_resource type="Texture2D" uid="uid://chyyo175mgf0t" path="res://assets/died.png" id="13_trtic"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vtaks"]
 texture = ExtResource("3_trtic")
@@ -293,8 +293,8 @@ raindrop = ExtResource("10_5newe")
 [node name="died" type="CanvasLayer" parent="." unique_id=970793552]
 
 [node name="DiedText" type="Sprite2D" parent="died" unique_id=1251602460]
-position = Vector2(423, 283.00003)
-scale = Vector2(8.350002, 6.248571)
-texture = ExtResource("14_trtic")
+position = Vector2(297, 226.00002)
+scale = Vector2(0.72317636, 0.7715023)
+texture = ExtResource("13_trtic")
 
 [connection signal="ready" from="CheckpointManager" to="Player" method="_on_checkpoint_manager_ready"]

@@ -1,7 +1,7 @@
 extends Area2D
 
 var speed = 100
-@onready var health = $"../../CanvasLayer/"
+@onready var killzone: Area2D = $"../../Killzone"
 
 
 func _process(delta: float) -> void:
@@ -11,7 +11,7 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body) -> void:
 	if body.is_in_group("Player"):
-		health.updateHealth()
+		killzone.killPlayer()
 		queue_free()
 	else:
 		queue_free()

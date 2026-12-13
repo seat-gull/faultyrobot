@@ -2,7 +2,7 @@ extends Area2D
 
 var checkpoint_manager
 var player
-@onready var Health = $"../CanvasLayer"
+@onready var health = $"../CanvasLayer"
 func _ready() -> void:
 	checkpoint_manager= get_parent().get_node("CheckpointManager")
 	player= get_parent().get_node("Player")
@@ -13,3 +13,4 @@ func _on_body_entered(body: Node2D) -> void:
 		
 func killPlayer():
 	player.position = checkpoint_manager.last_location
+	health.updateHealth()

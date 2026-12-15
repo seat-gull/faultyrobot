@@ -1,15 +1,25 @@
 extends Node2D
 @export var raindrop: PackedScene
-
+@onready var clouds: Sprite2D = $"../Bg1/clouds/Clouds"
+var timer = Timer.new()
 var spawn_interval = 0.1
 
+
 func _ready() -> void:
-	var timer = Timer.new()
+	clouds.visible=false
+	await get_tree().create_timer(5).timeout
+	clouds.show()
+	rainstorm()
+	await get_tree().create_timer(5).timeout
+	clouds.hide()
+	timer.stop()
+
+func rainstorm():
 	add_child(timer)
 	timer.wait_time = spawn_interval
 	timer.timeout.connect(spawn_drop)
 	timer.start()
-
+	
 func spawn_drop():
 	var drop = raindrop.instantiate()
 	

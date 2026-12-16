@@ -187,23 +187,28 @@ region = Rect2(0, 0, 16, 16)
 
 [node name="Bg1" type="Parallax2D" parent="." unique_id=1988853229]
 scroll_scale = Vector2(0.5, 0.5)
-scroll_offset = Vector2(-634, -122)
-repeat_size = Vector2(560, 0)
+scroll_offset = Vector2(-246, -190)
+repeat_size = Vector2(560, 300)
 autoscroll = Vector2(3, 0)
+repeat_times = 3
 
 [node name="GearsBg" type="Sprite2D" parent="Bg1" unique_id=945494276]
-position = Vector2(303, 290)
+position = Vector2(301.00003, -47.99994)
 scale = Vector2(0.47287446, 0.4618326)
 texture = ExtResource("1_kvuet")
 
-[node name="clouds" type="CanvasLayer" parent="Bg1" unique_id=1948147758]
+[node name="CloudBox" type="CanvasLayer" parent="Bg1" unique_id=293161836]
 
-[node name="Clouds" type="Sprite2D" parent="Bg1/clouds" unique_id=939512038]
-texture_repeat = 2
-position = Vector2(1085, 33.613083)
+[node name="clouds" type="Parallax2D" parent="Bg1/CloudBox" unique_id=1296408813]
+repeat_size = Vector2(230, 0)
+autoscroll = Vector2(70, 0)
+repeat_times = 10
+
+[node name="Clouds" type="Sprite2D" parent="Bg1/CloudBox/clouds" unique_id=939512038]
+visible = false
+position = Vector2(560, 36)
 scale = Vector2(3.8569314, 3.0322428)
 texture = ExtResource("2_trtic")
-region_enabled = true
 region_rect = Rect2(0, 0, 600, 24)
 
 [node name="Fg1" type="TileMapLayer" parent="." unique_id=1058618276]

@@ -8,6 +8,7 @@ size = Vector2(20, 8)
 [node name="monster" type="Node2D" unique_id=1596812014]
 
 [node name="Line" type="Line2D" parent="." unique_id=1352198672]
+visible = false
 texture_repeat = 3
 rotation = -0.704434
 points = PackedVector2Array(-64, -120, -36.25769, -67.98318, 0, 0)

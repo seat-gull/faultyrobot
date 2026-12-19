@@ -15,6 +15,7 @@ const JUMP_VELOCITY = -200.0
 @onready var player_animation=$AnimatedSprite2D
 @onready var monster: Node2D = $\"../monster\"
 @onready var Raycast = $Raycast
+@onready var timer: Timer = $\"game music/Timer\"
 @onready var hook_pos = Vector2()
 @onready var hooked = false
 @onready var arm_length = 500
@@ -43,7 +44,6 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 	
-	hook()
 
 	
 	if hooked:
@@ -79,15 +79,24 @@ func _ready() -> void:
 	
 
 			
+#func hook():
+	#$Raycast.look_at(monster.global_position)
+	#if Input.is_action_just_pressed(\"interact\"):
+		#hook_pos= get_hook_pos()
+		#if hook_pos:
+			#hooked = true
+			#current_arm_length=global_position.distance_to(hook_pos)
+	#if Input.is_action_just_released(\"interact\") and hooked:
+		#hooked = false
 func hook():
 	$Raycast.look_at(monster.global_position)
-	if Input.is_action_just_pressed(\"interact\"):
-		hook_pos= get_hook_pos()
-		if hook_pos:
-			hooked = true
-			current_arm_length=global_position.distance_to(hook_pos)
-	if Input.is_action_just_released(\"interact\") and hooked:
+	hook_pos= get_hook_pos()
+	if hook_pos:
+		hooked = true
+		current_arm_length=global_position.distance_to(hook_pos)
+		await get_tree().create_timer(2).timeout
 		hooked = false
+	
 
 func get_hook_pos():
 	for Ray in $Raycast.get_children():
@@ -104,6 +113,12 @@ func swing(delta):
 	if global_position.distance_to(hook_pos) > current_arm_length:
 		global_position = hook_pos + radius.normalized() * current_arm_length
 	velocity += (hook_pos-global_position).normalized() * 30000 * delta
+
+
+func _on_timer_timeout() -> void:
+	hook()
+	var next_wait := randf_range(0.5,6)
+	timer.start(next_wait)
 "
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2hs0m"]
@@ -172,6 +187,9 @@ position_smoothing_enabled = true
 stream = ExtResource("4_dqkch")
 volume_db = -29.751
 
+[node name="Timer" type="Timer" parent="game music" unique_id=587848953]
+autostart = true
+
 [node name="Raycast" type="Node2D" parent="." unique_id=1647066896]
 rotation = -1.5792838
 
@@ -211,3 +229,4 @@ rotation = 0.32375386
 target_position = Vector2(500, 0)
 
 [connection signal="ready" from="." to="." method="_on_ready"]
+[connection signal="timeout" from="game music/Timer" to="." method="_on_timer_timeout"]

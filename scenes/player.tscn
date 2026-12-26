@@ -89,8 +89,10 @@ func hook():
 
 func get_hook_pos():
 	for Ray in $Raycast.get_children():
-		if Ray.is_colliding():
-			return Ray.get_collision_point()
+		if Ray.is_in_group(\"shadow_portals\") and Ray.is_colliding():
+				return Ray.get_collision_point()
+		else:
+				return Vector2.ZERO
 	return Vector2.ZERO
 
 func swing(delta):

@@ -20,7 +20,7 @@ func _process(delta: float) -> void:
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
 size = Vector2(20, 8)
 
-[node name="monster" type="Node2D" unique_id=1596812014]
+[node name="monster" type="Node2D" unique_id=1596812014 groups=["shadow_portals"]]
 script = SubResource("GDScript_dqkch")
 
 [node name="Line" type="Line2D" parent="." unique_id=1352198672]

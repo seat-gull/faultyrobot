@@ -201,10 +201,6 @@ _data = {
 &"move": SubResource("Animation_trtic")
 }
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1vivr"]
-atlas = ExtResource("12_bt5mj")
-region = Rect2(0, 0, 16, 16)
-
 [sub_resource type="Animation" id="Animation_ir15t"]
 length = 0.001
 tracks/0/type = "value"
@@ -243,6 +239,84 @@ _data = {
 &"move": SubResource("Animation_ca42v")
 }
 
+[sub_resource type="Animation" id="Animation_rysoc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(862, -246)]
+}
+
+[sub_resource type="Animation" id="Animation_ssvqc"]
+resource_name = "move"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(862, -246), Vector2(862, -170)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_264po"]
+_data = {
+&"RESET": SubResource("Animation_rysoc"),
+&"move": SubResource("Animation_ssvqc")
+}
+
+[sub_resource type="Animation" id="Animation_264po"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1322, 114)]
+}
+
+[sub_resource type="Animation" id="Animation_1kice"]
+resource_name = "move"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1322, 114), Vector2(1461, 114)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5newe"]
+_data = {
+&"RESET": SubResource("Animation_264po"),
+&"move": SubResource("Animation_1kice")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1vivr"]
+atlas = ExtResource("12_bt5mj")
+region = Rect2(0, 0, 16, 16)
+
 [node name="game" type="Node2D" unique_id=697720961]
 
 [node name="Background" type="Parallax2D" parent="." unique_id=1988853229]
@@ -272,7 +346,7 @@ texture = ExtResource("2_trtic")
 region_rect = Rect2(0, 0, 600, 24)
 
 [node name="Fg1" type="TileMapLayer" parent="." unique_id=1058618276]
-tile_map_data = PackedByteArray("AAAAAAEAAwABAAEAAAABAAEAAwABAAEAAAACAAEAAwAAAAAAAAADAAEAAwABAAEAAAAEAAEAAwAAAAMAAAAFAAEAAwAAAAAAAAAJAAEAAwAAAAAAAAAKAAEAAwAAAAAAAAALAAEAAwABAAAAAAAMAAEAAwABAAAAAAAGAAEAAwAAAAAAAAAQAAEAAwABAAAAAAAPAAEAAwAAAAEAAAAOAAEAAwABAAAAAAAFAAIAAwAAAAMAAAABAAMAAwAAAAMAAAACAAMAAwAAAAMAAAADAAQAAwABAAEAAAADAAMAAwAAAAMAAAAEAAIAAwAAAAMAAAABAAIAAwAAAAMAAAACAAIAAwAAAAAAAAAEAAMAAwAAAAAAAAAKAAIAAwABAAIAAAALAAIAAwAAAAEAAAALAAMAAwABAAAAAAAQAAAAAwAAAAEAAAASAAAAAwABAAEAAAATAAAAAwAAAAMAAAAQAP//AwAAAAEAAAASAP//AwACAAAAAAATAP//AwABAAEAAAASAP7/AwAAAAIAAAATAP7/AwAAAAIAAAAUAP7/AwABAAMAAAAVAP7/AwABAAMAAAAVAP//AwAAAAMAAAAUAP//AwABAAEAAAAPAAAAAwABAAAAAAAYAAEAAwAAAAMAAAAZAAEAAwAAAAMAAAAaAAIAAwAAAAAAAAAbAAMAAwAAAAMAAAAYAAIAAwABAAEAAAAZAAIAAwABAAEAAAAaAAMAAwAAAAAAAAAbAAQAAwABAAEAAAAfAP7/AwAAAAEAAAAgAP7/AwAAAAEAAAAhAP7/AwAAAAEAAAAgAP//AwABAAIAAAAhAP//AwABAAIAAAAiAP//AwABAAIAAAAjAP7/AwACAAAAAAAiAP7/AwABAAAAAAAiAAAAAwABAAEAAAAjAP//AwABAAEAAAAjAAAAAwAAAAAAAAAkAP7/AwABAAIAAAAkAP//AwABAAEAAAAlAP7/AwABAAAAAAAoAAIAAwABAAMAAAApAAIAAwABAAMAAAAqAAIAAwABAAMAAAApAAMAAwACAAAAAAAqAAMAAwACAAAAAAApAAQAAwAAAAIAAAAqAAQAAwAAAAAAAAApAAUAAwAAAAIAAAApAAYAAwAAAAMAAAAqAAUAAwAAAAAAAAAoAAMAAwADAAAAAAAoAAQAAwACAAAAAAA5AAIAAwABAAAAAAA5AAMAAwAAAAMAAAA5AAQAAwAAAAAAAAA5AAUAAwAAAAAAAAA5AAYAAAABAAEAAAA6AAIAAwABAAAAAAA6AAMAAwAAAAEAAAA6AAQAAwAAAAAAAAA4APz/AwACAAAAAAA4AP3/AwACAAAAAAA4AP7/AwADAAAAAAA5APz/AwACAAAAAAA5AP3/AwACAAAAAAA5AP7/AwACAAAAAAA5AP//AwAAAAEAAAA5AAAAAwAAAAEAAAA6APz/AwAAAAEAAAA6AP3/AwACAAAAAAA6AP7/AwAAAAEAAAA6AP//AwAAAAEAAAA4AP//AwAAAAAAAAA5AAEAAwABAAAAAAA6AAEAAwAAAAMAAAA6AAAAAwAAAAAAAAA5AAcAAAAAAAAAAAA4AAAAAwABAAAAAAA4AAIAAwAAAAMAAAA4AAEAAwAAAAEAAAA4AAMAAwAAAAMAAAD//wEAAwAAAAAAAAAAAAIAAwAAAAMAAAAEAAQAAwAAAAAAAAADAAIAAwAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAAEAAwABAAEAAAABAAEAAwABAAEAAAACAAEAAwAAAAAAAAADAAEAAwABAAEAAAAEAAEAAwAAAAMAAAAFAAEAAwAAAAAAAAAJAAEAAwAAAAAAAAAKAAEAAwAAAAAAAAALAAEAAwABAAAAAAAMAAEAAwABAAAAAAAGAAEAAwAAAAAAAAAQAAEAAwABAAAAAAAPAAEAAwAAAAEAAAAOAAEAAwABAAAAAAAFAAIAAwAAAAMAAAABAAMAAwAAAAMAAAACAAMAAwAAAAMAAAADAAQAAwABAAEAAAADAAMAAwAAAAMAAAAEAAIAAwAAAAMAAAABAAIAAwAAAAMAAAACAAIAAwAAAAAAAAAEAAMAAwAAAAAAAAAKAAIAAwABAAIAAAALAAIAAwAAAAEAAAALAAMAAwABAAAAAAAQAAAAAwAAAAEAAAASAAAAAwABAAEAAAATAAAAAwAAAAMAAAAQAP//AwAAAAEAAAASAP//AwACAAAAAAATAP//AwABAAEAAAASAP7/AwAAAAIAAAATAP7/AwAAAAIAAAAUAP7/AwABAAMAAAAVAP7/AwABAAMAAAAVAP//AwAAAAMAAAAUAP//AwABAAEAAAAPAAAAAwABAAAAAAAYAAEAAwAAAAMAAAAZAAEAAwAAAAMAAAAaAAIAAwAAAAAAAAAbAAMAAwAAAAMAAAAYAAIAAwABAAEAAAAZAAIAAwABAAEAAAAaAAMAAwAAAAAAAAAbAAQAAwABAAEAAAAfAP7/AwAAAAEAAAAgAP7/AwAAAAEAAAAhAP7/AwAAAAEAAAAgAP//AwABAAIAAAAhAP//AwABAAIAAAAiAP//AwABAAIAAAAjAP7/AwACAAAAAAAiAP7/AwABAAAAAAAiAAAAAwABAAEAAAAjAP//AwABAAEAAAAjAAAAAwAAAAAAAAAkAP7/AwABAAIAAAAkAP//AwABAAEAAAAlAP7/AwABAAAAAAAoAAIAAwABAAMAAAApAAIAAwABAAMAAAAqAAIAAwABAAMAAAApAAMAAwACAAAAAAAqAAMAAwACAAAAAAApAAQAAwAAAAIAAAAqAAQAAwAAAAAAAAApAAUAAwAAAAIAAAApAAYAAwAAAAMAAAAqAAUAAwAAAAAAAAAoAAMAAwADAAAAAAAoAAQAAwACAAAAAAA5AAIAAwABAAAAAAA5AAMAAwAAAAMAAAA5AAQAAwAAAAAAAAA5AAUAAwAAAAAAAAA5AAYAAwABAAEAAAA6AAIAAwABAAAAAAA6AAMAAwAAAAEAAAA6AAQAAwAAAAAAAAA4APz/AwACAAAAAAA4AP3/AwACAAAAAAA4AP7/AwADAAAAAAA5APz/AwACAAAAAAA5AP3/AwACAAAAAAA5AP7/AwACAAAAAAA5AP//AwAAAAEAAAA5AAAAAwAAAAEAAAA6APz/AwAAAAEAAAA6AP3/AwACAAAAAAA6AP7/AwAAAAEAAAA6AP//AwAAAAEAAAA4AP//AwAAAAAAAAA5AAEAAwABAAAAAAA6AAEAAwAAAAMAAAA6AAAAAwAAAAAAAAA5AAcAAwAAAAAAAAA4AAAAAwABAAAAAAA4AAIAAwAAAAMAAAA4AAEAAwAAAAEAAAA4AAMAAwAAAAMAAAD//wEAAwAAAAAAAAAAAAIAAwAAAAMAAAAEAAQAAwAAAAAAAAADAAIAAwAAAAAAAAA9AP7/AwABAAAAAAA/AP7/AwABAAAAAABAAP7/AwABAAAAAAA+AP7/AwAAAAEAAAA+AP//AwAAAAEAAAA/AP//AwAAAAEAAABAAP//AwABAAIAAABBAP7/AwABAAIAAABCAP7/AwABAAAAAABBAP//AwABAAAAAABEAAEAAwABAAAAAABEAAIAAwACAAAAAABFAAIAAwABAAIAAABFAAMAAwACAAAAAABGAAMAAwABAAAAAABGAAQAAwAAAAIAAABFAAQAAwAAAAIAAABEAAMAAwAAAAIAAABIAAkAAwABAAAAAABJAAkAAwABAAAAAABKAAkAAwABAAAAAABJAAoAAwAAAAEAAABKAAoAAwABAAAAAABJAAsAAwAAAAEAAABKAAsAAwAAAAEAAABIAAoAAwAAAAEAAABJAAwAAwAAAAEAAABJAA0AAwAAAAEAAABKAAwAAwAAAAEAAABMAAgAAwABAAIAAABNAAgAAwABAAAAAABNAAkAAwAAAAAAAABOAAgAAwABAAIAAABOAAkAAwAAAAAAAABPAAgAAwABAAAAAABPAAkAAwAAAAMAAABRAAkAAwABAAAAAABRAAoAAwAAAAEAAABSAAkAAwABAAAAAABSAAoAAwAAAAEAAABSAAsAAwAAAAEAAABSAAwAAwAAAAEAAABSAA0AAwAAAAEAAABTAAkAAwABAAAAAABTAAoAAwABAAAAAABTAAsAAwAAAAEAAABTAAwAAwAAAAEAAABVAAgAAwABAAIAAABWAAgAAwABAAAAAABWAAkAAwAAAAAAAABXAAgAAwABAAIAAABXAAkAAwAAAAAAAABYAAgAAwABAAAAAABYAAkAAwAAAAMAAABbAAkAAwABAAAAAABbAAoAAwAAAAEAAABcAAkAAwABAAAAAABcAAoAAwAAAAEAAABcAAsAAwAAAAEAAABcAAwAAwAAAAEAAABcAA0AAwAAAAEAAABdAAkAAwABAAAAAABdAAoAAwABAAAAAABdAAsAAwAAAAEAAABdAAwAAwAAAAEAAABfAAgAAwABAAIAAABgAAgAAwABAAAAAABgAAkAAwAAAAAAAABhAAgAAwABAAIAAABhAAkAAwAAAAAAAABiAAgAAwABAAAAAABiAAkAAwAAAAMAAABqAAkAAwABAAAAAABqAAoAAwAAAAEAAABrAAkAAwABAAAAAABrAAoAAwAAAAEAAABrAAsAAwAAAAEAAABrAAwAAwAAAAEAAABrAA0AAwAAAAEAAABsAAkAAwABAAAAAABsAAoAAwABAAAAAABsAAsAAwAAAAEAAABsAAwAAwAAAAEAAAB9AAkAAwABAAAAAAB+AAkAAwABAAIAAAB/AAkAAwABAAAAAAB8AAkAAwABAAIAAAB9AAoAAwABAAEAAAB+AAoAAwAAAAAAAAB/AAoAAwAAAAMAAAB+AAsAAwAAAAAAAAB/AAwAAwAAAAAAAAB/AA0AAwAAAAAAAAB/AAsAAwABAAEAAAB+AAwAAwAAAAMAAAA=")
 tile_set = SubResource("TileSet_v5gy4")
 rendering_quadrant_size = 12
 
@@ -327,6 +401,81 @@ position = Vector2(658, -45)
 libraries/ = SubResource("AnimationLibrary_ir15t")
 autoplay = &"move"
 
+[node name="platform4" parent="platforms" unique_id=67730790 instance=ExtResource("8_264po")]
+position = Vector2(226, -247)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="platforms/platform4" unique_id=225027849]
+root_node = NodePath("../../platform4")
+libraries/ = SubResource("AnimationLibrary_rysoc")
+autoplay = &"move"
+
+[node name="platform5" parent="platforms" unique_id=2053999709 instance=ExtResource("8_264po")]
+position = Vector2(862, -246)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="platforms/platform5" unique_id=499762976]
+root_node = NodePath("../../platform5")
+libraries/ = SubResource("AnimationLibrary_264po")
+autoplay = &"move"
+
+[node name="platform6" parent="platforms" unique_id=479731021 instance=ExtResource("8_264po")]
+position = Vector2(961, -195)
+
+[node name="platform7" parent="platforms" unique_id=1594934339 instance=ExtResource("8_264po")]
+position = Vector2(961, -211)
+
+[node name="platform8" parent="platforms" unique_id=947677559 instance=ExtResource("8_264po")]
+position = Vector2(961, -227)
+
+[node name="platform9" parent="platforms" unique_id=679020404 instance=ExtResource("8_264po")]
+position = Vector2(961, -242)
+
+[node name="platform10" parent="platforms" unique_id=670171779 instance=ExtResource("8_264po")]
+position = Vector2(1322, 114)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="platforms/platform10" unique_id=1134840242]
+libraries/ = SubResource("AnimationLibrary_5newe")
+autoplay = &"move"
+
+[node name="platform11" parent="platforms" unique_id=1149371627 instance=ExtResource("8_264po")]
+position = Vector2(1290, 62)
+
+[node name="platform12" parent="platforms" unique_id=289804112 instance=ExtResource("8_264po")]
+position = Vector2(1167, 63)
+
+[node name="platform13" parent="platforms" unique_id=601926882 instance=ExtResource("8_264po")]
+position = Vector2(1227, 117)
+
+[node name="platform14" parent="platforms" unique_id=2133954354 instance=ExtResource("8_264po")]
+position = Vector2(1228, 47)
+
+[node name="Monsters" type="Node" parent="." unique_id=1140239604]
+
+[node name="monster" parent="Monsters" unique_id=1596812014 instance=ExtResource("13_kvuet")]
+position = Vector2(66, -154)
+rotation = -0.028492808
+
+[node name="monster2" parent="Monsters" unique_id=1890725803 instance=ExtResource("13_kvuet")]
+position = Vector2(137, -154)
+rotation = -0.028492808
+
+[node name="monster3" parent="Monsters" unique_id=1408364778 instance=ExtResource("13_kvuet")]
+position = Vector2(297, -158)
+
+[node name="monster4" parent="Monsters" unique_id=1905614890 instance=ExtResource("13_kvuet")]
+position = Vector2(350, -158)
+
+[node name="monster5" parent="Monsters" unique_id=1111452491 instance=ExtResource("13_kvuet")]
+position = Vector2(515, -158)
+
+[node name="monster6" parent="Monsters" unique_id=328566923 instance=ExtResource("13_kvuet")]
+position = Vector2(623, -160)
+
+[node name="monster7" parent="Monsters" unique_id=168425135 instance=ExtResource("13_kvuet")]
+position = Vector2(684, -158)
+
+[node name="monster8" parent="Monsters" unique_id=795465154 instance=ExtResource("13_kvuet")]
+position = Vector2(816, -158)
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=94462520]
 script = ExtResource("11_37s47")
 
@@ -352,14 +501,6 @@ layout_mode = 2
 texture = SubResource("AtlasTexture_1vivr")
 stretch_mode = 4
 
-[node name="monster" parent="." unique_id=1596812014 instance=ExtResource("13_kvuet")]
-position = Vector2(66, -154)
-rotation = -0.028492808
-
-[node name="monster2" parent="." unique_id=1890725803 instance=ExtResource("13_kvuet")]
-position = Vector2(137, -154)
-rotation = -0.028492808
-
 [node name="Rain" type="Node2D" parent="." unique_id=89514031]
 script = ExtResource("9_1kice")
 raindrop = ExtResource("10_5newe")
@@ -373,12 +514,5 @@ visible = false
 position = Vector2(297, 226.00002)
 scale = Vector2(0.72317636, 0.7715023)
 texture = ExtResource("13_trtic")
-
-[node name="platform3" parent="." unique_id=67730790 instance=ExtResource("8_264po")]
-position = Vector2(226, -247)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="platform3" unique_id=225027849]
-libraries/ = SubResource("AnimationLibrary_rysoc")
-autoplay = &"move"
 
 [connection signal="ready" from="CheckpointManager" to="Player" method="_on_checkpoint_manager_ready"]

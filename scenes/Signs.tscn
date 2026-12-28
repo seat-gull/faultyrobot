@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c5dku7htg5lpg"]
+
+[ext_resource type="Texture2D" uid="uid://cp504os7si827" path="res://assets/signs.png" id="1_g2a0e"]
+
+[node name="Signs" type="StaticBody2D" unique_id=303765677]
+
+[node name="sign1" type="Sprite2D" parent="." unique_id=2098440074]
+scale = Vector2(0.6041667, 0.5833333)
+texture = ExtResource("1_g2a0e")
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 48)

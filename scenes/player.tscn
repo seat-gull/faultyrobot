@@ -19,7 +19,10 @@ const JUMP_VELOCITY = -200.0
 @onready var hooked = false
 @onready var arm_length = 500
 @onready var monsters: Array[Node]= get_parent().get_node(\"Monsters\").get_children()
-var Lines:Array[Line2D]=[]
+@onready var cam_1: Camera2D = $Camera2D
+@onready var cam_2: Camera2D = $Camera2D2
+var lines: Array[Line2D]=[]
+
 #@onready var Line = monster.get_node(\"Line\") as Line2D
 var current_arm_length: float = 500.0
 var can_move = true
@@ -48,7 +51,7 @@ func _physics_process(delta: float) -> void:
 
 	
 	if hooked:
-		velocity.y = JUMP_VELOCITY/2
+		velocity.y=JUMP_VELOCITY
 		get_gravity()
 		swing(delta)
 	
@@ -60,7 +63,7 @@ func _physics_process(delta: float) -> void:
 		for monster in monsters:
 			var Line:=monster.get_node(\"Line\") as Line2D
 			if Line: 
-				Lines.append(Line)
+				lines.append(Line)
 				Line.clear_points()
 				Line.add_point(Line.to_local(global_position))
 				Line.add_point(Line.to_local(hook_pos))
@@ -80,11 +83,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _ready() -> void:
-	await get_parent().ready
-	
-
-
-
+	hook()
+	$Camera2D.make_current()
 	game_music.play()
 
 	
@@ -94,6 +94,7 @@ func hook():
 		hook_pos= get_hook_pos()
 	if hook_pos:
 		hooked = true
+		$Camera2D2.make_current()
 		current_arm_length=global_position.distance_to(hook_pos)
 		await get_tree().create_timer(2).timeout
 		hooked = false
@@ -101,7 +102,7 @@ func hook():
 
 func get_hook_pos():
 	for Ray in $Raycast.get_children():
-		if Ray.is_in_group(\"shadow_portals\") and Ray.is_colliding():
+		if Ray.is_colliding():
 				return Ray.get_collision_point()
 		else:
 				return Vector2.ZERO
@@ -188,12 +189,16 @@ limit_top = -100
 limit_bottom = 115
 position_smoothing_enabled = true
 
+[node name="Camera2D2" type="Camera2D" parent="." unique_id=1378596054]
+zoom = Vector2(5, 5)
+
 [node name="game music" type="AudioStreamPlayer2D" parent="." unique_id=293124059]
 stream = ExtResource("4_dqkch")
 volume_db = -29.751
 
 [node name="Timer" type="Timer" parent="game music" unique_id=587848953]
 wait_time = 2.0
+one_shot = true
 autostart = true
 
 [node name="Raycast" type="Node2D" parent="." unique_id=1647066896]

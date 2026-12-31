@@ -6,15 +6,31 @@
 resource_name = "monster"
 script/source = "extends Node2D
 
+@export var player: CharacterBody2D
+@export var camera_2d_2: Camera2D
+@export var camera_2d: Camera2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	pass
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	
+	if player:
+		if player.hooked == false:
+			player.get_node(\"Camera2D\").make_current()
+
+		
+
+
+
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	player.get_node(\"Camera2D2\").make_current()
+	
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
@@ -38,3 +54,6 @@ collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=223440933]
 shape = SubResource("RectangleShape2D_1vivr")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

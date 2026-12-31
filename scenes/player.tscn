@@ -22,8 +22,6 @@ const JUMP_VELOCITY = -200.0
 @onready var cam_1: Camera2D = $Camera2D
 @onready var cam_2: Camera2D = $Camera2D2
 var lines: Array[Line2D]=[]
-
-#@onready var Line = monster.get_node(\"Line\") as Line2D
 var current_arm_length: float = 500.0
 var can_move = true
 
@@ -51,9 +49,10 @@ func _physics_process(delta: float) -> void:
 
 	
 	if hooked:
-		velocity.y=JUMP_VELOCITY
 		get_gravity()
 		swing(delta)
+		velocity.y=JUMP_VELOCITY
+
 	
 	if can_move:
 		move_and_slide()
@@ -83,7 +82,6 @@ func _physics_process(delta: float) -> void:
 
 
 func _ready() -> void:
-	hook()
 	$Camera2D.make_current()
 	game_music.play()
 
@@ -122,7 +120,6 @@ func _on_timer_timeout() -> void:
 	hook()
 	var next_wait := randf_range(0.5,6)
 	timer.start(next_wait)
-	$Camera2D.make_current()
 "
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2hs0m"]
@@ -171,6 +168,8 @@ radius = 4.1231055
 [node name="Player" type="CharacterBody2D" unique_id=1002693678]
 z_index = 5
 collision_layer = 3
+collision_mask = 3
+floor_stop_on_slope = false
 script = SubResource("GDScript_b26j0")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=444022849]
@@ -205,63 +204,35 @@ autostart = true
 rotation = -1.5792838
 
 [node name="Ray" type="RayCast2D" parent="Raycast" unique_id=990553851]
-target_position = Vector2(600, 0)
+target_position = Vector2(400, 0)
 collision_mask = 4
 collide_with_areas = true
 collide_with_bodies = false
 
 [node name="Ray2" type="RayCast2D" parent="Raycast" unique_id=23211372]
 rotation = 0.06237653
-target_position = Vector2(600, 0)
+target_position = Vector2(400, 0)
 collision_mask = 4
 collide_with_areas = true
 collide_with_bodies = false
 
 [node name="Ray3" type="RayCast2D" parent="Raycast" unique_id=1011725871]
 rotation = -0.07084835
-target_position = Vector2(600, 0)
+target_position = Vector2(400, 0)
 collision_mask = 4
 collide_with_areas = true
 collide_with_bodies = false
 
 [node name="Ray4" type="RayCast2D" parent="Raycast" unique_id=514911038]
 rotation = -0.13644582
-target_position = Vector2(600, 0)
+target_position = Vector2(400, 0)
 collision_mask = 4
 collide_with_areas = true
 collide_with_bodies = false
 
 [node name="Ray5" type="RayCast2D" parent="Raycast" unique_id=1864608654]
 rotation = 0.14189816
-target_position = Vector2(600, 0)
-collision_mask = 4
-collide_with_areas = true
-collide_with_bodies = false
-
-[node name="Ray6" type="RayCast2D" parent="Raycast" unique_id=950548888]
-rotation = 0.22914478
-target_position = Vector2(600, 0)
-collision_mask = 4
-collide_with_areas = true
-collide_with_bodies = false
-
-[node name="Ray7" type="RayCast2D" parent="Raycast" unique_id=1333012292]
-rotation = -0.24150985
-target_position = Vector2(600, 0)
-collision_mask = 4
-collide_with_areas = true
-collide_with_bodies = false
-
-[node name="Ray8" type="RayCast2D" parent="Raycast" unique_id=1356357841]
-rotation = -0.3397695
-target_position = Vector2(600, 0)
-collision_mask = 4
-collide_with_areas = true
-collide_with_bodies = false
-
-[node name="Ray9" type="RayCast2D" parent="Raycast" unique_id=1364615854]
-rotation = 0.32375386
-target_position = Vector2(600, 0)
+target_position = Vector2(400, 0)
 collision_mask = 4
 collide_with_areas = true
 collide_with_bodies = false

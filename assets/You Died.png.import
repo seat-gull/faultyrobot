@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chyyo175mgf0t"
-path="res://.godot/imported/died.png-2a00c9b06838c73a9cdf05074005f889.ctex"
+uid="uid://b5cy6umgwaim4"
+path="res://.godot/imported/You Died.png-58ca5a57e69adf81cb3a5bb74760d919.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/died.png"
-dest_files=["res://.godot/imported/died.png-2a00c9b06838c73a9cdf05074005f889.ctex"]
+source_file="res://assets/You Died.png"
+dest_files=["res://.godot/imported/You Died.png-58ca5a57e69adf81cb3a5bb74760d919.ctex"]
 
 [params]
 

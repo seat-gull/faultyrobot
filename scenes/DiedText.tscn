@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://ci4prhbkog3vp"]
+
+[ext_resource type="Texture2D" uid="uid://b5cy6umgwaim4" path="res://assets/You Died.png" id="1_4m1q7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mvmox"]
+atlas = ExtResource("1_4m1q7")
+region = Rect2(0, 0, 80, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l3d2a"]
+atlas = ExtResource("1_4m1q7")
+region = Rect2(160, 0, 80, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2pobe"]
+atlas = ExtResource("1_4m1q7")
+region = Rect2(80, 0, 80, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_od7sr"]
+atlas = ExtResource("1_4m1q7")
+region = Rect2(160, 0, 80, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1vivr"]
+animations = [{
+"frames": [{
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_mvmox")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l3d2a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2pobe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_od7sr")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Died Screen" type="AnimatedSprite2D" unique_id=1912105961]
+sprite_frames = SubResource("SpriteFrames_1vivr")
+frame_progress = 0.5694916

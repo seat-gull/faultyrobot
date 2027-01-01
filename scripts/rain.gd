@@ -1,6 +1,6 @@
 extends Node2D
 @export var raindrop: PackedScene
-@onready var clouds: Sprite2D = $"../Background/CloudBox/clouds/Clouds"
+@onready var clouds: Sprite2D = $"../Underground/CloudBox/clouds/Clouds"
 var timer = Timer.new()
 var spawn_interval = 0.1
 
